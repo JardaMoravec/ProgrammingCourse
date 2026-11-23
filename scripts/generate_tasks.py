@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generuje ukoly.md a VPL testy (cases / Flask / OOP hodnotitel) z lekce/**/ukoly/*/ukol.yaml.
+"""Generuje ukoly.md a VPL testy (cases / Flask / OOP / struktura) z lekce/**/ukoly/*/ukol.yaml.
 
 U tajných známkovaných úkolů (složka zNN-) vznikne i zadani.html pro vložení do Moodlu.
 """
@@ -174,6 +174,8 @@ def load_task(task_dir: Path, *, secret: bool = False) -> dict | None:
         task["slozeni"] = raw["slozeni"]
     if raw.get("struktura"):
         task["struktura"] = raw["struktura"]
+    if isinstance(raw.get("pravidla"), dict):
+        task["pravidla"] = raw["pravidla"]
     if "kontrolovat_vystup" in raw:
         task["kontrolovat_vystup"] = bool(raw["kontrolovat_vystup"])
     return task
@@ -520,6 +522,18 @@ def format_slozeni_evaluator(
     )
 
 
+def format_struktura_evaluator(soubor: str, pravidla: dict) -> str:
+    template = (SABLONY / "vpl_evaluate_struktura.py").read_text(encoding="utf-8")
+    for placeholder in ("__STUDENT_FILE__", "__PRAVIDLA__"):
+        if placeholder not in template:
+            raise ValueError(f"sablony/vpl_evaluate_struktura.py: chybí {placeholder}")
+    return template.replace("__STUDENT_FILE__", soubor, 1).replace(
+        "__PRAVIDLA__",
+        json.dumps(pravidla, ensure_ascii=True),
+        1,
+    )
+
+
 def format_oop_evaluator(
     soubor: str,
     struktura: dict,
@@ -558,6 +572,21 @@ def write_custom_vpl(task_dir: Path, task: dict) -> None:
                 task.get("parametry"),
                 task.get("slozeni"),
             ),
+            encoding="utf-8",
+        )
+        write_run_sh(sh_path)
+        if run_path.exists():
+            run_path.unlink()
+        return
+    if typ == "struktura":
+        soubor = str(task.get("soubor") or "")
+        pravidla = task.get("pravidla")
+        if not soubor or not isinstance(pravidla, dict):
+            raise ValueError(
+                f"{task_dir / 'ukol.yaml'}: typ struktura vyžaduje soubor: a pravidla:"
+            )
+        py_path.write_text(
+            format_struktura_evaluator(soubor, pravidla),
             encoding="utf-8",
         )
         write_run_sh(sh_path)
