@@ -56,11 +56,14 @@ Bez schváleného tématu v první hodině kód nepište.
 | [11](../11-moduly-a-soubory/lekce.md) | třídy oddělené do souborů, jednosměrné importy |
 | [12](../12-vlastnosti/lekce.md) | vhodné použití `@property` |
 | [13](../13-dataclasses/lekce.md) | dataclass pro datový záznam |
-| [14](../14-vyjimky-a-iterace/lekce.md) | vlastní výjimka + `for` přes váš objekt |
+| [14](../14-vyjimky-a-iterace/lekce.md) | vlastní výjimka; **bez** `__iter__` |
 
-Projekt musí být rozdělen do více souborů s jasnými odpovědnostmi. Použijte
-`@property` pro vhodnou odvozenou nebo ověřovanou hodnotu a dataclass pro
-jednoduchý datový záznam; v návrhu zdůvodněte, proč se tyto nástroje hodí.
+Projekt má aspoň **pět** tříd a musí být rozdělen do více souborů
+s jasnými odpovědnostmi. Použijte `@property` pro vhodnou odvozenou
+nebo ověřovanou hodnotu a dataclass pro jednoduchý datový záznam;
+v návrhu zdůvodněte, proč se tyto nástroje hodí. Vlastní iteraci
+(`__iter__`) do projektu **nedávejte** — `for` cyklus přes seznam
+stačí (polymorfismus).
 
 ## Nejdřív návrh
 
@@ -123,10 +126,11 @@ Nápady, které nemusíte použít: půjčovna (kolo / koloběžka), jídelna (j
 |-------|----------|
 | hned `class` bez seznamu tříd | duplicity, špatný vztah je / má |
 | auto dědí z motoru | motor **má**, není jím |
-| tři třídy vedle sebe bez rodiče | společný kód třikrát |
+| pět tříd vedle sebe bez rodiče | společný kód se opakuje |
+| všechno v jednom souboru | chybí rozdělení do modulů |
 | v cyklu `if` podle typu | chybí polymorfismus |
 | výjimka jen `print` v metodě | volající ji neošetří |
-| `for x in self.seznam` místo `for x in objekt` | chybí `__iter__` |
+| nesmyslné třídy jen kvůli počtu | špatná smysluplnost / kvalita |
 
 ## Shrnutí
 
@@ -142,7 +146,9 @@ Příště relační databáze — tabulky, klíče, ještě bez SQL:
 
 Volitelně: [návrhové vzory (bonus)](../../bonus/07-navrhove-vzory/lekce.md) — mimo 170 hodin.
 
-Známku určuje **učitel** (téma, návrh, splnění seznamu, že kód umíte vysvětlit). Automatický test výstup nekontroluje.
+Známku určuje **učitel** (téma, návrh, smysluplnost, kvalita kódu,
+splnění seznamu, že kód umíte vysvětlit). Automatický test výstup
+nekontroluje.
 
 ## Co dál
 

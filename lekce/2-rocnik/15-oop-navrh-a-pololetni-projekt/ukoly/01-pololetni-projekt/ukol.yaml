@@ -11,33 +11,37 @@ description: |
 
   Program musí splnit **vše**:
 
-  - aspoň **tři** třídy; aspoň jeden vztah **má** (objekt v atributu)
+  - aspoň **pět** tříd; aspoň jeden vztah **má** (objekt v atributu)
   - běžné třídy mají konstruktor a `__str__`; dataclass uchovává
     záznamová data a využívá automaticky vytvořené metody
   - vztah **je**: rodič a aspoň jeden potomek, v konstruktoru `super()`
-  - přepis stejné metody u potomka (polymorfismus) a cyklus přes
+  - přepis stejné metody u potomka (polymorfismus) a `for` cyklus přes
     seznam smíšených objektů **bez** `if` podle typu
-  - třídy rozdělené do více modulů; `main.py` program propojuje
+  - třídy rozdělené do více souborů (modulů); `main.py` program
+    propojuje
   - smysluplně použitý `@property` a alespoň jedna dataclass
   - vlastní výjimka (`class ...Error(Exception)`), `raise` v metodě,
     odchycení v hlavním programu
-  - aspoň jedna kolekce, kterou jde procházet `for x in objekt`
-    (má `__iter__`)
   - konzolový výpis, ať je vidět, že to běží (`print` objektů)
+
+  **Vlastní iteraci** (`__iter__`) v projektu **nepoužívejte** —
+  stačí běžný `for` přes seznam.
 
   Aplikaci nevymýšlejte zbytečně složitě. Součástí hodnocení je:
 
   - schválené téma a návrh tříd **před** kódem
-  - logická stavba (je vs má)
+  - smysluplnost tématu a řešení (dává to dohromady smysl)
+  - logická stavba (je vs má) a kvalita kódu (čitelnost, názvy,
+    rozdělení do souborů, bez zbytečné složitosti)
   - přesné dodržení seznamu výše
   - že kód umíte učiteli vysvětlit
 
   Automatický test výstup nekontroluje — hodnotí **učitel**.
 
 odevzdani: |
-  Do AMOS nahrajte `main.py` (případně víc souborů, když to dává
-  smysl). Evaluate nemusí projít — známku určuje učitel podle kódu
-  a ukázky v hodině.
+  Do AMOS nahrajte celý projekt — `main.py` a všechny soubory
+  s třídami. Evaluate nemusí projít — známku určuje učitel podle
+  kódu a ukázky v hodině.
 io: |
   **Vstup:** vlastní (může být bez `input`)
-  **Výstup:** čitelný výpis objektů přes `__str__` a cyklus
+  **Výstup:** čitelný výpis objektů přes `__str__` a `for` cyklus
