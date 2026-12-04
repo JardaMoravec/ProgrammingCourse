@@ -2,7 +2,7 @@ id: 23-projekt
 rocnik: 3
 nazev: Závěrečný projekt — zadání a práce
 modul: zaverecny-projekt
-hodiny: 20
+hodiny: 16
 obtiznost: stredni
 prerekvizity: [22-bezpecnost-webu]
 kompetence: [k1-www, k2-html, k3-web-vytvoreni, k4-formulare-skript]

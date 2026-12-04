@@ -1,0 +1,69 @@
+title: Pololetní projekt
+stars: 3
+moodle: PRG-3-10-01
+typ: soubor
+soubor: app.py
+description: |
+  **Známkovaný pololetní projekt** (6 hodin v rozvrhu). Nová syntaxe
+  nepřibývá — složíte web z lekcí 03–09.
+
+  Téma schválí učitel **v první hodině**. Nesmí to být kopie z hodin
+  (hasiči, planetárium, botanická zahrada, muzeum z úkolů).
+
+  Program musí splnit **vše**:
+
+  - aspoň **pět** **statických** rout (pevné cesty, včetně `/`)
+  - aspoň jedna **dynamická** routa `/…/<slug>` se seznamem **aspoň
+    tří** položek a detailem; neznámý slug → `abort(404)`
+  - na **jedné stránce** HTML **tabulka** (`<table>`) vyplněná
+    v šabloně cyklem **`{% for %}`** (data ze seznamu / slovníku
+    z pohledu)
+  - dědičnost šablon: `zaklad.html` + potomci (`{% extends %}`,
+    `{% block %}`); menu jen v základu
+  - **jednotné menu** se všemi hlavními stránkami; odkazy fungují;
+    je poznat, na které stránce jste (např. třída v CSS)
+  - **různé `<title>`** přes `{% block title %}` — na každé stránce
+    smysluplný vlastní titulek
+  - odkazy na routy i na `static/` **výhradně** přes **`url_for`**
+    (žádné natvrdo zapsané cesty typu `/kontakt` nebo `/static/…`)
+  - ve `static/`: **CSS**, **JS**, **favicon** a aspoň **tři obrázky**
+  - obrázky v šablonách přes `<img>` (a/nebo pozadí v CSS); u `<img>`
+    vyplněný smysluplný **`alt`**
+  - `app.config` s názvem webu (nebo podobný klíč) a výpis
+    přes `{{ config.… }}` aspoň na hlavní stránce
+  - vlastní `404.html` pro neznámý slug i neznámou cestu
+    (`errorhandler`, stav **404**)
+  - konzole / DevTools: CSS, JS, favicon i všechny tři obrázky
+    se stavem **200**
+
+  Vzhled má působit jako **reálný web** (jednotný layout, čitelné
+  menu, smysluplný obsah stránek) — ne jen výpis textu bez stylu.
+
+  **Bonus (nepovinné):** základní responsivita — stránka je čitelná
+  i v užším okně.
+
+  Formuláře, databázi a session **nepoužívejte** — to je až od lekce 11.
+
+  Součástí hodnocení je:
+
+  - schválené téma a návrh stránek **před** kódem
+  - smysluplnost tématu a řešení
+  - **validní HTML a CSS** (správná struktura, uzavřené značky,
+    `alt`, smysluplné selektory; bez rozbitých stylů)
+  - vzhled jako reálný web (ne „cvičný“ neupravený výpis)
+  - dodržení `url_for` (natvrdo zapsané cesty = srážka)
+  - logická stavba a kvalita kódu (čitelnost, názvy, šablony / static)
+  - přesné dodržení seznamu výše
+  - že kód umíte učiteli vysvětlit
+
+  Automatický Evaluate se nespouští — hodnotí **učitel**.
+odevzdani: |
+  Do AMOS nahrajte celý projekt: hlavní `.py` (doporučený název `app.py`),
+  složku `templates/` a složku `static/`. Nahrávejte z kořene projektu
+  (soubor `.py` hned vedle `templates/`). Neodevzdávejte `venv` /
+  `.venv` ani `__pycache__`.
+io: |
+  **Vstup:** vlastní (bez formulářů)
+  **Výstup:** prohlížitelný web — aspoň 5 statických stránek, dynamická
+  routa (3+ položky), tabulka přes `{% for %}`, favicon, 3 obrázky
+  s alt, validní HTML/CSS, jen url_for

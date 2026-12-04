@@ -35,7 +35,7 @@ v druhém pololetí. Závěrečný projekt ročníku (SQL, lekce 32–33) tohle
 |--------|----------|
 | 1–2 | návrh tříd, vztah je / má, rozdělení modulů; učitel schválí téma |
 | 3–13 | implementace tříd a hlavního programu ve více souborech |
-| 14–15 | testování a opravy; kontrola `property` a dataclass |
+| 14–15 | testování a opravy; kontrola `property` a zákazu dataclass |
 | 16–17 | dokončení, příprava ukázky a dokumentace |
 | 18 | odevzdání do AMOS a krátká prezentace učiteli |
 
@@ -55,15 +55,14 @@ Bez schváleného tématu v první hodině kód nepište.
 | [10](../10-staticke-metody-a-promenne/lekce.md) | statické členy jsou volitelné, v projektu je nemusíte použít |
 | [11](../11-moduly-a-soubory/lekce.md) | třídy oddělené do souborů, jednosměrné importy |
 | [12](../12-vlastnosti/lekce.md) | vhodné použití `@property` |
-| [13](../13-dataclasses/lekce.md) | dataclass pro datový záznam |
+| [13](../13-dataclasses/lekce.md) | dataclass **zakázána** |
 | [14](../14-vyjimky-a-iterace/lekce.md) | vlastní výjimka; **bez** `__iter__` |
 
 Projekt má aspoň **pět** tříd a musí být rozdělen do více souborů
 s jasnými odpovědnostmi. Použijte `@property` pro vhodnou odvozenou
-nebo ověřovanou hodnotu a dataclass pro jednoduchý datový záznam;
-v návrhu zdůvodněte, proč se tyto nástroje hodí. Vlastní iteraci
-(`__iter__`) do projektu **nedávejte** — `for` cyklus přes seznam
-stačí (polymorfismus).
+nebo ověřovanou hodnotu. **Dataclass** a vlastní iteraci (`__iter__`)
+do projektu **nedávejte** — běžné třídy s konstruktorem a `for`
+cyklus přes seznam stačí (polymorfismus).
 
 ## Nejdřív návrh
 
@@ -130,6 +129,7 @@ Nápady, které nemusíte použít: půjčovna (kolo / koloběžka), jídelna (j
 | všechno v jednom souboru | chybí rozdělení do modulů |
 | v cyklu `if` podle typu | chybí polymorfismus |
 | výjimka jen `print` v metodě | volající ji neošetří |
+| `@dataclass` v projektu | zákaz — běžná třída s `__init__` |
 | nesmyslné třídy jen kvůli počtu | špatná smysluplnost / kvalita |
 
 ## Shrnutí

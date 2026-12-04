@@ -25,7 +25,7 @@ Předpoklady z 2. ročníku: **SQL a databáze** (PRG), **HTML a CSS** (jiné p�
 | `priklady/`                  | Ukázkový kód k teorii                               | žáci               |
 
 
-Lekce **01** má úkol k odevzdání **snímku / výpisu** (ne VPL). Lekce **02** má jen cvičení. Lekce **03–20** a **22** mají Flask úkoly s VPL hodnotitelem. Lekce **07** má navíc druhý úkol (muzeum) k prohlédnutí učitelem, bez Evaluate. Lekce **23** má úkol k odevzdání aplikace (ne VPL, bez cvičení). Lekce **24** je jen prezentace (bez cvičení i bez úkolu). Lekce **05** trvá 4 hodiny, **23** trvá 20 hodin (zadání a práce), **24** trvá 4 hodiny (prezentace). Volitelně [ORM](../bonus/04-orm/lekce.md) a [API — REST a GraphQL](../bonus/06-api-rest-graphql/lekce.md) mimo 68 hodin (bonusová skupina).
+Lekce **01** má úkol k odevzdání **snímku / výpisu** (ne VPL). Lekce **02** má jen cvičení. Lekce **03–09**, **11–20** a **22** mají Flask úkoly s VPL hodnotitelem. Lekce **07** má navíc druhý úkol (muzeum) k prohlédnutí učitelem, bez Evaluate. Lekce **10** je **pololetní projekt** (vlastní téma, hodnotí učitel, bez Evaluate, bez cvičení). Lekce **23** má úkol k odevzdání aplikace (ne VPL, bez cvičení). Lekce **24** je jen prezentace (bez cvičení i bez úkolu). Lekce **05** trvá 4 hodiny, **10** trvá 6 hodin (pololetní projekt), **23** trvá 16 hodin (zadání a práce), **24** trvá 4 hodiny (prezentace). Volitelně [ORM](../bonus/04-orm/lekce.md) a [API — REST a GraphQL](../bonus/06-api-rest-graphql/lekce.md) mimo 68 hodin (bonusová skupina).
 
 ## Přehled lekcí
 
@@ -40,7 +40,7 @@ Lekce **01** má úkol k odevzdání **snímku / výpisu** (ne VPL). Lekce **02*
 | 07 | `07-staticke-soubory` | Statické soubory (CSS, obrázky) | 1 + 1 (soubor) |
 | 08 | `08-dynamicke-url` | Dynamické URL a url_for | 1 |
 | 09 | `09-konfigurace-a-chyby` | Konfigurace a chybové stránky | 1 |
-| 10 | `10-flask-procviceni` | Flask základy — procvičení | 1 |
+| 10 | `10-flask-pololetni-projekt` | Flask — pololetní projekt | 1 (soubor) |
 | 11 | `11-formulare-a-request` | Formuláře a objekt request | 1 |
 | 12 | `12-validace-vstupu` | Validace dat na serveru | 1 |
 | 13 | `13-presmerovani-a-flash` | Přesměrování a flash zprávy | 1 |
@@ -57,7 +57,7 @@ Lekce **01** má úkol k odevzdání **snímku / výpisu** (ne VPL). Lekce **02*
 
 ★ lekce končí známkovaným úkolem s tajným zadáním (hodnotí učitel, zadání není v materiálu).
 
-**Celkem: 23 lekcí v 68 h** (lekce 01 a 23 mají úkol bez VPL, lekce 03–20 a 22 mají Flask VPL; lekce 24 je prezentace bez `ukoly.md`). ORM je v [bonusové skupině](../bonus/README.md).
+**Celkem: 23 lekcí v 68 h** (lekce 01, 10 a 23 mají úkol bez VPL; lekce 03–09, 11–20 a 22 mají Flask VPL; lekce 24 je prezentace bez `ukoly.md`). ORM je v [bonusové skupině](../bonus/README.md).
 
 ## Build
 

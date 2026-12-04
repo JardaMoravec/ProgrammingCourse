@@ -2,6 +2,14 @@ h1 {
   color: #2563eb;
 }
 
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
 nav a {
   margin-right: 0.75rem;
 }
+

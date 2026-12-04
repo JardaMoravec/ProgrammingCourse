@@ -63,7 +63,7 @@ moduly:
 
   - id: flask-zaklady
     nazev: Úvod do skriptovacího jazyka
-    hodiny: 18
+    hodiny: 22
     svp_temata:
       - dynamické webové stránky
       - skriptovací jazyk
@@ -71,7 +71,7 @@ moduly:
     bloky:
       - id: flask-a-sablony
         nazev: Flask, routy a šablony Jinja2
-        hodiny: 18
+        hodiny: 22
         lekce:
           - id: "03-uvod-do-flasku"
             soubor: lekce/3-rocnik/03-uvod-do-flasku
@@ -129,11 +129,11 @@ moduly:
             kompetence: [k4-formulare-skript]
             prerekvizity: [08-dynamicke-url]
 
-          - id: "10-flask-procviceni"
-            soubor: lekce/3-rocnik/10-flask-procviceni
-            nazev: Flask základy — souhrn a procvičení
-            hodiny: 2
-            svp: [skriptovací jazyk, šablony]
+          - id: "10-flask-pololetni-projekt"
+            soubor: lekce/3-rocnik/10-flask-pololetni-projekt
+            nazev: Flask — pololetní projekt
+            hodiny: 6
+            svp: [skriptovací jazyk, šablony, dynamické webové stránky, kaskádové styly]
             kompetence: [k3-web-vytvoreni, k4-formulare-skript]
             prerekvizity: [09-konfigurace-a-chyby]
 
@@ -154,7 +154,7 @@ moduly:
             hodiny: 2
             svp: [HTML formuláře, zpracování dat skriptem]
             kompetence: [k4-formulare-skript]
-            prerekvizity: [10-flask-procviceni]
+            prerekvizity: [10-flask-pololetni-projekt]
 
           - id: "12-validace-vstupu"
             soubor: lekce/3-rocnik/12-validace-vstupu
@@ -248,7 +248,7 @@ moduly:
 
   - id: zaverecny-projekt
     nazev: Optimalizace, validace a závěrečný projekt
-    hodiny: 24
+    hodiny: 20
     svp_temata:
       - optimalizace kódu
       - validace kódu
@@ -256,12 +256,12 @@ moduly:
     bloky:
       - id: projekt
         nazev: Samostatný Flask projekt
-        hodiny: 24
+        hodiny: 20
         lekce:
           - id: "23-projekt"
             soubor: lekce/3-rocnik/23-projekt
             nazev: Závěrečný projekt — zadání a práce
-            hodiny: 20
+            hodiny: 16
             svp:
               - zásady tvorby WWW stránek
               - skriptovací jazyk
@@ -285,6 +285,7 @@ hodnoceni:
   - elektronické testy (Moodle VPL)
   - samostatné úkoly (Moodle VPL)
   - známkovaný úkol s tajným zadáním (lekce 05, hodnotí učitel)
+  - pololetní projekt (Flask základy, lekce 10, hodnotí učitel)
   - práce v hodině (cvičení)
   - závěrečný projekt (Flask aplikace s formuláři a databází)
   - aktivita

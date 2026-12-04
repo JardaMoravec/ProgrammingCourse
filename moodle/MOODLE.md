@@ -55,14 +55,16 @@ neukládá; k uložení je nutné výslovně přidat `--save`.
    zobrazí také URL a názvy sekcí nalezené v kurzu. Pokud se v dialogu
    výběru aktivity neaktivuje tlačítko „Přidat“, vypíše stav volby VPL,
    tlačítek a případných zaškrtávacích polí.
-5. Po kontrole formulář uložte výslovným spuštěním s `--save`; skript použije
-   tlačítko „Uložit a zobrazit“ a ověří, že se aktivita zobrazuje v cílové
-   sekci. Pokud úkol obsahuje právě jeden soubor `*.cases`, nahraje jeho obsah
+5.    Po kontrole formulář uložte výslovným spuštěním s `--save`; skript použije
+   tlačítko „Uložit a zobrazit“ a ověří aktivitu v cílové sekci podle jejího
+   ID (ne podle celého názvu — ten Moodle někdy zkrátí). Pokud úkol obsahuje právě jeden soubor `*.cases`, nahraje jeho obsah
    do „Tests configuration“. Ostatní soubory `vpl_*` (například
    `vpl_evaluate.py`, `vpl_evaluate.sh` nebo `vpl_run.sh`) nahraje do
    „Execution files“ u běžných i známkovaných úkolů. V „Execution options“
-   nastaví Run a Evaluate na Ano. V „Requested files“ vytvoří soubor uvedený
+   nastaví Run a Evaluate na Ano.    V „Requested files“ vytvoří soubor uvedený
    v `soubor` v `ukol.yaml`, nebo `main.py`, pokud položka není uvedena.
+   V „Submission restrictions“ nastaví Maximum number of files na **10**
+   (výchozí hodnota VPL je 1).
    Požadované Python soubory začínají komentářem `# Zde napište svůj kód`.
    Například:
 

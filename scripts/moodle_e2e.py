@@ -22,6 +22,7 @@ LOGIN_TIMEOUT_MS = 300_000
 PAGE_TIMEOUT_MS = 60_000
 NAVIGATION_TIMEOUT_MS = 120_000
 EDIT_MODE_TIMEOUT_MS = 90_000
+DEFAULT_MAX_FILES = 10
 CZECH_MONTHS = (
     "ledna",
     "února",
@@ -833,6 +834,258 @@ def configure_submission_period(
             raise RuntimeError(
                 f"Nepodařilo se nastavit {field_name}[minute]."
             )
+
+
+def expand_course_section(page, section) -> None:
+    """Ensure a Moodle course section shows its activities."""
+    section_id = section.get_attribute("id")
+    if not section_id:
+        return
+
+    toggler = section.locator(
+        'a[data-toggle="collapse"], button[data-toggle="collapse"], '
+        'a[data-bs-toggle="collapse"], button[data-bs-toggle="collapse"], '
+        "a.sectionname, button.sectiontoggler, .icons-collapse-expand"
+    ).first
+    content = page.locator(
+        f'#{section_id} .content, #{section_id} .section, '
+        f'#{section_id} ul.section, #{section_id} [data-region="section-content"]'
+    ).first
+    if content.count() and content.is_visible():
+        return
+    if toggler.count() == 0:
+        return
+    try:
+        if toggler.get_attribute("aria-expanded") == "true":
+            return
+    except Exception:
+        pass
+    click_element(toggler, f"rozbalení sekce {section_id}")
+    try:
+        wait_for_condition(
+            page,
+            f"zobrazení obsahu sekce {section_id}",
+            """sectionId => {
+                const section = document.getElementById(sectionId);
+                if (!section) {
+                    return false;
+                }
+                const content = section.querySelector(
+                    '.content, .section, ul.section, [data-region="section-content"]'
+                );
+                if (!content) {
+                    return true;
+                }
+                const style = window.getComputedStyle(content);
+                return style.display !== 'none' && style.visibility !== 'hidden';
+            }""",
+            arg=section_id,
+            timeout=10_000,
+        )
+    except Exception:
+        log_progress(
+            f"Obsah sekce {section_id} se po rozbalení nepodařilo potvrdit; "
+            "pokračuji v hledání aktivity."
+        )
+
+
+def find_lesson_section(page, section_title: re.Pattern, lesson: int):
+    section = page.locator('li[id^="section-"]').filter(has_text=section_title)
+    if section.count() != 1:
+        raise RuntimeError(
+            "Po uložení nebyla nalezena právě jedna cílová sekce lekce "
+            f"{lesson:02d} (nalezeno: {section.count()})."
+        )
+    return section
+
+
+def vpl_links_in_section(section) -> list[dict[str, str]]:
+    return section.evaluate(
+        """section => [...section.querySelectorAll(
+            'a[href*="/mod/vpl/view.php"]'
+        )].map(link => {
+            let id = '';
+            try {
+                id = new URL(link.href, location.origin)
+                    .searchParams.get('id') || '';
+            } catch (error) {
+                id = '';
+            }
+            return {
+                id,
+                href: link.getAttribute('href') || '',
+                text: (link.innerText || '').trim()
+                    .replace(/\\s+/g, ' ').slice(0, 120),
+            };
+        })"""
+    )
+
+
+def section_has_activity_id(section, activity_id: str) -> int:
+    """Return how many VPL links in the section point to activity_id."""
+    return int(
+        section.evaluate(
+            """(section, activityId) => [...section.querySelectorAll(
+                'a[href*="/mod/vpl/view.php"]'
+            )].filter(link => {
+                try {
+                    return new URL(link.href, location.origin)
+                        .searchParams.get('id') === activityId;
+                } catch (error) {
+                    return false;
+                }
+            }).length""",
+            activity_id,
+        )
+    )
+
+
+def wait_for_activity_id_in_section(
+    page,
+    section_title: re.Pattern,
+    activity_id: str,
+    description: str,
+    timeout: int = 10_000,
+) -> None:
+    wait_for_condition(
+        page,
+        description,
+        """({pattern, activityId}) => {
+            const sections = [...document.querySelectorAll(
+                'li[id^="section-"]'
+            )];
+            const target = new RegExp(pattern, 'i');
+            const matches = sections.filter(
+                item => target.test(item.innerText)
+            );
+            if (matches.length !== 1) {
+                return false;
+            }
+            return [...matches[0].querySelectorAll(
+                'a[href*="/mod/vpl/view.php"]'
+            )].filter(link => {
+                try {
+                    return new URL(link.href, location.origin)
+                        .searchParams.get('id') === activityId;
+                } catch (error) {
+                    return false;
+                }
+            }).length === 1;
+        }""",
+        arg={
+            "pattern": section_title.pattern,
+            "activityId": activity_id,
+        },
+        timeout=timeout,
+    )
+
+
+def verify_saved_activity_in_section(
+    page,
+    *,
+    course_url: str,
+    section_title: re.Pattern,
+    activity_id: str,
+    activity_name: str,
+    lesson: int,
+) -> None:
+    """Confirm the created VPL appears in the target lesson section."""
+    from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+
+    log_progress("Ověřuji aktivitu v cílové sekci kurzu.")
+    navigate(page, course_url)
+    wait_for_visible(
+        page,
+        'li[id^="section-"]',
+        f"sekce kurzu po uložení lekce {lesson:02d}",
+    )
+
+    section = find_lesson_section(page, section_title, lesson)
+    expand_course_section(page, section)
+
+    try:
+        wait_for_activity_id_in_section(
+            page,
+            section_title,
+            activity_id,
+            f"uloženou aktivitu id={activity_id} v sekci lekce {lesson:02d}",
+        )
+        return
+    except PlaywrightTimeoutError:
+        pass
+
+    section_id = section.get_attribute("id") or ""
+    section_match = re.fullmatch(r"section-(\d+)", section_id)
+    if not section_match:
+        raise RuntimeError(
+            "Uložená aktivita nebyla nalezena v sekci lekce "
+            f"{lesson:02d} (očekávané id={activity_id}, "
+            f"název „{activity_name}“). VPL odkazy v sekci: "
+            f"{json.dumps(vpl_links_in_section(section), ensure_ascii=False)}"
+        )
+
+    section_url = (
+        f"{course_url}&section={section_match.group(1)}"
+        if "?" in course_url
+        else f"{course_url}?section={section_match.group(1)}"
+    )
+    log_progress(
+        f"Aktivita zatím není vidět; otevírám přímo sekci {section_id}."
+    )
+    navigate(page, section_url)
+    wait_for_visible(
+        page,
+        'li[id^="section-"]',
+        f"sekci {section_id} po přímém otevření",
+    )
+    section = find_lesson_section(page, section_title, lesson)
+    expand_course_section(page, section)
+    try:
+        wait_for_activity_id_in_section(
+            page,
+            section_title,
+            activity_id,
+            f"uloženou aktivitu id={activity_id} po otevření sekce",
+        )
+    except PlaywrightTimeoutError:
+        raise RuntimeError(
+            "Uložená aktivita nebyla nalezena v sekci lekce "
+            f"{lesson:02d} (očekávané id={activity_id}, "
+            f"název „{activity_name}“). VPL odkazy v sekci: "
+            f"{json.dumps(vpl_links_in_section(section), ensure_ascii=False)}"
+        ) from None
+
+
+def configure_max_files(page, max_files: int = DEFAULT_MAX_FILES) -> None:
+    restrictions_toggle = page.locator(
+        'a[data-bs-toggle="collapse"]'
+        '[href="#id_submissionrestrictionscontainer"]'
+    )
+    wait_for_locator(
+        restrictions_toggle, "skupinu Submission restrictions"
+    )
+    if restrictions_toggle.count() != 1:
+        raise RuntimeError(
+            "Ve formuláři nebyla nalezena skupina "
+            "„Submission restrictions“."
+        )
+    if restrictions_toggle.get_attribute("aria-expanded") != "true":
+        click_element(
+            restrictions_toggle, "rozbalení Submission restrictions"
+        )
+
+    maxfiles_field = page.locator("#id_maxfiles")
+    wait_for_locator(maxfiles_field, "pole Maximum number of files")
+    if maxfiles_field.count() != 1:
+        raise RuntimeError(
+            "Ve formuláři chybí pole „Maximum number of files“ (#id_maxfiles)."
+        )
+    maxfiles_field.fill(str(max_files))
+    if maxfiles_field.input_value().strip() != str(max_files):
+        raise RuntimeError(
+            f"Nepodařilo se nastavit maximální počet souborů na {max_files}."
+        )
+    log_progress(f"Maximální počet souborů nastaven na {max_files}.")
 
 
 def configure_graded_task_access(page, available_after: datetime) -> None:
@@ -1804,6 +2057,7 @@ def main() -> int:
         configure_submission_period(
             page, submission_start, submission_end
         )
+        configure_max_files(page)
         if access_after is not None:
             configure_graded_task_access(page, access_after)
 
@@ -1828,6 +2082,13 @@ def main() -> int:
         ):
             raise RuntimeError(
                 "Období odevzdání neodpovídá typu úkolu."
+            )
+        if page.locator("#id_maxfiles").input_value().strip() != str(
+            DEFAULT_MAX_FILES
+        ):
+            raise RuntimeError(
+                "Maximální počet souborů neodpovídá požadované hodnotě "
+                f"{DEFAULT_MAX_FILES}."
             )
         if graded_task and page.locator("#id_showdescription").is_checked():
             raise RuntimeError(
@@ -1870,37 +2131,28 @@ def main() -> int:
                 raise RuntimeError(
                     f"Po uložení nelze z adresy určit ID aktivity: {page.url}"
                 )
+            activity_id = activity_id_match.group(1)
             configure_vpl_activity(
                 page,
                 config["base_url"],
-                activity_id_match.group(1),
+                activity_id,
                 cases_content,
                 execution_files,
                 requested_filename,
             )
-            log_progress("Ověřuji aktivitu v cílové sekci kurzu.")
-            navigate(page, course_url)
-            wait_for_visible(
+            verify_saved_activity_in_section(
                 page,
-                'li[id^="section-"]',
-                f"sekce kurzu '{args.class_name}' po uložení",
+                course_url=course_url,
+                section_title=section_title,
+                activity_id=activity_id,
+                activity_name=activity_name,
+                lesson=args.lesson,
             )
-            section = page.locator('li[id^="section-"]').filter(
-                has_text=section_title
-            )
-            activity_link = section.locator(
-                'a[href*="/mod/vpl/view.php"]'
-            ).filter(has_text=re.compile(re.escape(activity_name)))
-            if activity_link.count() != 1:
-                raise RuntimeError(
-                    "Uložená aktivita nebyla nalezena právě jednou "
-                    f"v sekci lekce {args.lesson:02d}."
-                )
             print(
-                    f"Aktivita uložena, nakonfigurována a ověřena v sekci "
-                    f"lekce {args.lesson:02d}: "
-                    f"{activity_name}. Datum odevzdání: {due_date_label(due_date)}."
-                )
+                f"Aktivita uložena, nakonfigurována a ověřena v sekci "
+                f"lekce {args.lesson:02d}: "
+                f"{activity_name}. Datum odevzdání: {due_date_label(due_date)}."
+            )
         else:
             print(
                 f"Vyplněn formulář VPL pro lekci {args.lesson:02d}, "

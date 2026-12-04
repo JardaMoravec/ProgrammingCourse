@@ -4,7 +4,7 @@ rocnik: 3
 nazev: Formuláře a objekt request
 hodiny: 2
 obtiznost: zacatecnik
-prerekvizity: [10-flask-procviceni]
+prerekvizity: [10-flask-pololetni-projekt]
 cile:
   - Napíše HTML formulář s name, method a action
   - Přečte query z GET přes request.args

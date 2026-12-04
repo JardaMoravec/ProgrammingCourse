@@ -9,10 +9,10 @@ Předmět má **68 hodin** (34 týdnů × 2 h). SQL ani HTML/CSS se tu znovu neu
 | Blok | Hodiny | Co se naučíte |
 |------|--------|----------------|
 | Úvod a shrnutí | 4 h | jak funguje web, připomenutí HTML a CSS |
-| Flask — základy | 18 h | instalace, routy, šablony Jinja2, statické soubory |
+| Flask — základy | 22 h | instalace, routy, šablony Jinja2, static, pololetní projekt (6 h) |
 | Formuláře | 10 h | `request`, validace, soubory, relace (session) |
 | Databáze ve Flasku | 12 h | `sqlite3`, výpis, zápis, úprava a mazání |
-| Projekt | 24 h | vlastní aplikace a prezentace |
+| Projekt | 20 h | vlastní aplikace a prezentace |
 
 Volitelně: [ORM](../../bonus/04-orm/lekce.md) a [API — REST a GraphQL](../../bonus/06-api-rest-graphql/lekce.md) — **bonus**, nejsou v 68 hodinách, lze je přeskočit. Bezpečnost webu (XSS, SQL injection) je v povinné výuce.
 
@@ -40,14 +40,14 @@ Každá lekce má až tři záložky:
 
 U webu odevzdáváte často víc souborů najednou (`*.py`, složka `templates/`, od lekce 07 i `static/`). Co přesně nahrát, je u každého úkolu.
 
-Lekce **02** má jen cvičení. Lekce **23–24** jsou projekt (zadání, práce, prezentace).
+Lekce **02** má jen cvičení. Lekce **10** je pololetní projekt (Flask základy). Lekce **23–24** jsou závěrečný projekt (zadání, práce, prezentace).
 
 ## Odevzdávání do AMOS
 
 1. Úkol najdete v **AMOS** u příslušné lekce.
 2. Nahrajte soubory podle zadání. U šablon musí zůstat složka `templates/` (a později `static/`).
 3. Spusťte **Evaluate**. Test kontroluje routy a HTML značky — text na stránce může být vlastní, struktura musí sedět.
-4. Lekce **01** se odevzdává jako snímek / výpis (ne automatický test). **Projekt** podle zadání v lekci 23, ne přes Evaluate.
+4. Lekce **01** se odevzdává jako snímek / výpis (ne automatický test). **Pololetní projekt** (lekce 10) a **závěrečný projekt** (lekce 23) hodnotí učitel, ne Evaluate.
 
 Cvičení z hodiny do AMOS nepatří.
 

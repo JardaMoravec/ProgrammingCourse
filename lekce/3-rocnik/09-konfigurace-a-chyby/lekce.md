@@ -116,4 +116,4 @@ V DevTools → Síť: u `/neexistuje` i u `/clanek/9` musí být **404**, ne 200
 
 ## Co dál
 
-→ [Lekce 10: Flask základy — procvičení](../10-flask-procviceni/lekce.md)
+→ [Lekce 10: Flask — pololetní projekt](../10-flask-pololetni-projekt/lekce.md)

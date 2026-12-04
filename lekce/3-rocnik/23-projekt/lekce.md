@@ -2,7 +2,7 @@
 id: 23-projekt
 rocnik: 3
 nazev: Závěrečný projekt — zadání a práce
-hodiny: 20
+hodiny: 16
 obtiznost: stredni
 prerekvizity: [22-bezpecnost-webu]
 cile:
@@ -160,20 +160,18 @@ Hodnota z formuláře do SQL jen **`?`**. `WHERE id = ?` u `UPDATE` / `DELETE` j
 
 Když něco přidáte, povinné **chování** výše **nesmí** zmizet.
 
-## Čas (10 týdnů × 2 h)
+## Čas (8 týdnů × 2 h)
 
 | Týden | Cíl |
 |-------|-----|
 | 1 | návrh: entity, názvy tabulek, schválení |
 | 2 | Flask, kořenová šablona, CSS, 404, název webu |
 | 3 | `init_db`, CRUD rodiče |
-| 4 | seznam potomků s `JOIN`, počet |
-| 5 | přidání potomka: `<select>`, soubor, `INSERT`, flash, redirect |
-| 6 | detail, `abort(404)` |
-| 7 | úprava potomka (i změna rodiče) |
-| 8 | mazání potomka POST; mazání rodiče jen bez potomků |
-| 9 | `session`, jméno v základu, odhlášení |
-| 10 | kontrola funkcí, příprava ukázky k [lekci 24](../24-projekt-prezentace/lekce.md) |
+| 4 | seznam potomků s `JOIN`, přidání potomka (`<select>`, soubor) |
+| 5 | detail, `abort(404)`, úprava potomka |
+| 6 | mazání potomka POST; mazání rodiče jen bez potomků |
+| 7 | `session`, jméno v základu, odhlášení |
+| 8 | kontrola funkcí, příprava ukázky k [lekci 24](../24-projekt-prezentace/lekce.md) |
 
 ## Kontrolní seznam
 

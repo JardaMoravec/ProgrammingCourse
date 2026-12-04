@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <title>{% block title %}{{ config.NAZEV }}{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='styly.css') }}">
 </head>
 <body>
-  <nav>
-    <a href="{{ url_for('index') }}">Domů</a>
-  </nav>
+  <header>
+    <img src="{{ url_for('static', filename='logo.svg') }}" alt="Logo půjčovny" width="48" height="48">
+    <nav>
+      <a href="{{ url_for('index') }}">Domů</a>
+      <a href="{{ url_for('kontakt') }}">Kontakt</a>
+    </nav>
+  </header>
   {% block obsah %}{% endblock %}
+  <script src="{{ url_for('static', filename='skript.js') }}"></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
-id: 10-flask-procviceni
+id: 10-flask-pololetni-projekt
 rocnik: 3
-nazev: Flask základy — souhrn a procvičení
+nazev: Flask — pololetní projekt
 modul: flask-zaklady
-hodiny: 2
+hodiny: 6
 obtiznost: stredni
 prerekvizity: [09-konfigurace-a-chyby]
 kompetence: [k3-web-vytvoreni, k4-formulare-skript]
-svp: [skriptovací jazyk, šablony]
-tagy: [flask, procviceni, sablony, url_for, 404]
+svp: [skriptovací jazyk, šablony, dynamické webové stránky, kaskádové styly]
+tagy: [flask, pololetni-projekt, sablony, url_for, static, konfigurace]
 migrovano_z: []

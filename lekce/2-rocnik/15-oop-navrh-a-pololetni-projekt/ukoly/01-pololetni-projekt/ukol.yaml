@@ -12,20 +12,22 @@ description: |
   Program musí splnit **vše**:
 
   - aspoň **pět** tříd; aspoň jeden vztah **má** (objekt v atributu)
-  - běžné třídy mají konstruktor a `__str__`; dataclass uchovává
-    záznamová data a využívá automaticky vytvořené metody
+  - třídy mají konstruktor a `__str__`
   - vztah **je**: rodič a aspoň jeden potomek, v konstruktoru `super()`
   - přepis stejné metody u potomka (polymorfismus) a `for` cyklus přes
     seznam smíšených objektů **bez** `if` podle typu
   - třídy rozdělené do více souborů (modulů); `main.py` program
     propojuje
-  - smysluplně použitý `@property` a alespoň jedna dataclass
+  - smysluplně použitý `@property`
   - vlastní výjimka (`class ...Error(Exception)`), `raise` v metodě,
     odchycení v hlavním programu
   - konzolový výpis, ať je vidět, že to běží (`print` objektů)
 
-  **Vlastní iteraci** (`__iter__`) v projektu **nepoužívejte** —
-  stačí běžný `for` přes seznam.
+  **Zákazy** v projektu:
+
+  - **dataclass** nepoužívejte (běžné třídy s konstruktorem)
+  - **vlastní iteraci** (`__iter__`) nepoužívejte — stačí běžný
+    `for` přes seznam
 
   Aplikaci nevymýšlejte zbytečně složitě. Součástí hodnocení je:
 
