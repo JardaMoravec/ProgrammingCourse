@@ -37,7 +37,7 @@ v druhém pololetí. Závěrečný projekt ročníku (SQL, lekce 32–33) tohle
 | 3–13 | implementace tříd a hlavního programu ve více souborech |
 | 14–15 | testování a opravy; kontrola `property` a zákazu dataclass |
 | 16–17 | dokončení, příprava ukázky a dokumentace |
-| 18 | odevzdání do AMOS a krátká prezentace učiteli |
+| 18 | odevzdání do AMOS a ústní zkoušení (4 otázky) |
 
 Bez schváleného tématu v první hodině kód nepište.
 
@@ -57,12 +57,22 @@ Bez schváleného tématu v první hodině kód nepište.
 | [12](../12-vlastnosti/lekce.md) | vhodné použití `@property` |
 | [13](../13-dataclasses/lekce.md) | dataclass **zakázána** |
 | [14](../14-vyjimky-a-iterace/lekce.md) | vlastní výjimka; **bez** `__iter__` |
+| 1. ročník | větvení, seznam / slovník, `input`, čtení a zápis souboru |
 
 Projekt má aspoň **pět** tříd a musí být rozdělen do více souborů
 s jasnými odpovědnostmi. Použijte `@property` pro vhodnou odvozenou
 nebo ověřovanou hodnotu. **Dataclass** a vlastní iteraci (`__iter__`)
 do projektu **nedávejte** — běžné třídy s konstruktorem a `for`
 cyklus přes seznam stačí (polymorfismus).
+
+OOP nestačí samo o sobě: metody musí **počítat a rozhodovat**.
+Povinně použijte učivo z 1. ročníku — větvení (`if` / `elif` /
+`else` podle hodnot nebo stavu), smysluplný **seznam** nebo
+**slovník**, **`input`**, **výchozí data z textového souboru** a
+**uložení do textového souboru**. Formát řádku je váš — objekty
+z textu znovu sestavíte (ne `pickle`). Seznam jen pro polymorfní
+cyklus nestačí. Větvení **podle typu** objektu zůstává zakázané
+(polymorfismus).
 
 ## Nejdřív návrh
 
@@ -128,6 +138,9 @@ Nápady, které nemusíte použít: půjčovna (kolo / koloběžka), jídelna (j
 | pět tříd vedle sebe bez rodiče | společný kód se opakuje |
 | všechno v jednom souboru | chybí rozdělení do modulů |
 | v cyklu `if` podle typu | chybí polymorfismus |
+| metody jen `return self.x` / prázdné tělo | chybí logika z 1. ročníku |
+| žádný seznam ani slovník v metodách | chybí kolekce z 1. ročníku |
+| bez `input` / bez čtení nebo zápisu souboru | chybí IO z 1. ročníku |
 | výjimka jen `print` v metodě | volající ji neošetří |
 | `@dataclass` v projektu | zákaz — běžná třída s `__init__` |
 | nesmyslné třídy jen kvůli počtu | špatná smysluplnost / kvalita |
@@ -139,7 +152,7 @@ Nápady, které nemusíte použít: půjčovna (kolo / koloběžka), jídelna (j
 | návrh | třídy a vztahy **před** kódem |
 | je | dědičnost |
 | má | složení |
-| pololetní projekt | jedna aplikace z lekcí 03–14, známka |
+| pololetní projekt | jedna aplikace z lekcí 03–14 + logika a IO z 1. ročníku, známka |
 
 Příště relační databáze — tabulky, klíče, ještě bez SQL:
 [lekce 16](../16-relacni-databaze/lekce.md).
@@ -147,8 +160,8 @@ Příště relační databáze — tabulky, klíče, ještě bez SQL:
 Volitelně: [návrhové vzory (bonus)](../../bonus/07-navrhove-vzory/lekce.md) — mimo 170 hodin.
 
 Známku určuje **učitel** (téma, návrh, smysluplnost, kvalita kódu,
-splnění seznamu, že kód umíte vysvětlit). Automatický test výstup
-nekontroluje.
+splnění seznamu a **ústní zkoušení** — **4 otázky** k vašemu
+projektu). Automatický test výstup nekontroluje.
 
 ## Co dál
 

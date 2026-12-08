@@ -22,12 +22,28 @@ description: |
   - vlastní výjimka (`class ...Error(Exception)`), `raise` v metodě,
     odchycení v hlavním programu
   - konzolový výpis, ať je vidět, že to běží (`print` objektů)
+  - z 1. ročníku: **všechny** metody se **skutečnou logikou**
+    (`if` / `elif` / `else` podle hodnot nebo stavu — ne prázdné
+    tělo a ne jen `return self.atribut`)
+  - z 1. ročníku: smysluplně použitý **seznam** nebo **slovník**
+    (ukládání / vyhledání / součet / filtr — ne jen seznam pro
+    polymorfní cyklus výše)
+  - z 1. ročníku: data z **`input`** (aspoň jedna hodnota, která
+    program ovlivní — ne jen dekorativní `input` bez použití)
+  - z 1. ročníku: **výchozí data z textového souboru**
+    (`with open(..., "r")`) — program má co zpracovat i bez
+    ručního vyplňování všeho; formát řádku si zvolíte sami
+  - z 1. ročníku: **uložení výsledku / stavu do textového souboru**
+    (`with open(..., "w")` nebo `"a"`) — znovu sestavitelné
+    objekty z textu, ne `pickle` / binární dump
 
   **Zákazy** v projektu:
 
   - **dataclass** nepoužívejte (běžné třídy s konstruktorem)
   - **vlastní iteraci** (`__iter__`) nepoužívejte — stačí běžný
     `for` přes seznam
+  - **`if` podle typu** (`isinstance`, porovnání `__class__`)
+    nepoužívejte — větvení patří k hodnotám a stavu, ne k typu
 
   Aplikaci nevymýšlejte zbytečně složitě. Součástí hodnocení je:
 
@@ -35,15 +51,18 @@ description: |
   - smysluplnost tématu a řešení (dává to dohromady smysl)
   - logická stavba (je vs má) a kvalita kódu (čitelnost, názvy,
     rozdělení do souborů, bez zbytečné složitosti)
+  - že metody **počítají a rozhodují**, ne jen drží strukturu tříd
   - přesné dodržení seznamu výše
-  - že kód umíte učiteli vysvětlit
+  - **ústní zkoušení** — **4 otázky** k vašemu kódu a pojmům
+    z projektu (umíte to vysvětlit, ne jen odevzdat)
 
   Automatický test výstup nekontroluje — hodnotí **učitel**.
 
 odevzdani: |
-  Do AMOS nahrajte celý projekt — `main.py` a všechny soubory
-  s třídami. Evaluate nemusí projít — známku určuje učitel podle
-  kódu a ukázky v hodině.
+  Do AMOS nahrajte celý projekt — `main.py`, soubory s třídami
+  a soubor(y) s výchozími daty. Evaluate nemusí projít — známku
+  určuje učitel podle kódu a ústního zkoušení (4 otázky).
 io: |
-  **Vstup:** vlastní (může být bez `input`)
-  **Výstup:** čitelný výpis objektů přes `__str__` a `for` cyklus
+  **Vstup:** `input` + výchozí data ze souboru
+  **Výstup:** čitelný výpis objektů přes `__str__` a `for` cyklus;
+  uložení do souboru
