@@ -1,13 +1,13 @@
 ---
-id: 15-oop-navrh-a-pololetni-projekt
+id: 14-oop-navrh-a-pololetni-projekt
 rocnik: 2
 nazev: OOP — návrh a pololetní projekt
 hodiny: 18
 obtiznost: stredni
-prerekvizity: [14-vyjimky-a-iterace]
+prerekvizity: [13-vyjimky-a-iterace]
 cile:
   - Navrhnete třídy ze zadání (je vs má) dřív, než začnete kód
-  - Složíte jednu aplikaci z lekcí 03–14
+  - Složíte jednu aplikaci z lekcí 03–13
   - Odevzdáte známkovaný pololetní projekt
 migrovano_z:
   - "zdroje/Programování 2.docx (kap. Objektově orientovaná analýza a návrh)"
@@ -19,15 +19,15 @@ migrovano_z:
 Lekce má **18 hodin**. Je to prostor na návrh, implementaci, testování
 a prezentaci samostatné aplikace.
 
-Nová syntaxe **nepřibývá**. Projekt uzavírá OOP před začátkem SQL
-v druhém pololetí. Závěrečný projekt ročníku (SQL, lekce 32–33) tohle
-**není**.
+Nová syntaxe **nepřibývá**. Projekt uzavírá hlavní OOP blok; dataclass
+přijde hned potom, SQL až v druhém pololetí. Závěrečný projekt ročníku
+(SQL, lekce 32–33) tohle **není**.
 
 ## Cíle lekce
 
 - Ze zadání vypíšete třídy **než** napíšete `class`
 - Odlišíte vztah **„je“** (dědičnost) a **„má“** (složení)
-- Složíte jednu konzolovou aplikaci z lekcí 03–14
+- Složíte jednu konzolovou aplikaci z lekcí 03–13
 
 ## Rozvrh 18 hodin
 
@@ -35,13 +35,13 @@ v druhém pololetí. Závěrečný projekt ročníku (SQL, lekce 32–33) tohle
 |--------|----------|
 | 1–2 | návrh tříd, vztah je / má, rozdělení modulů; učitel schválí téma |
 | 3–13 | implementace tříd a hlavního programu ve více souborech |
-| 14–15 | testování a opravy; kontrola `property` a zákazu dataclass |
+| 14–15 | testování a opravy; kontrola `property` a vlastní výjimky |
 | 16–17 | dokončení, příprava ukázky a dokumentace |
 | 18 | odevzdání do AMOS a ústní zkoušení (4 otázky) |
 
 Bez schváleného tématu v první hodině kód nepište.
 
-## Mapa lekcí 03–14
+## Mapa lekcí 03–13
 
 | Lekce | V projektu musíte ukázat |
 |-------|--------------------------|
@@ -55,15 +55,13 @@ Bez schváleného tématu v první hodině kód nepište.
 | [10](../10-staticke-metody-a-promenne/lekce.md) | statické členy jsou volitelné, v projektu je nemusíte použít |
 | [11](../11-moduly-a-soubory/lekce.md) | třídy oddělené do souborů, jednosměrné importy |
 | [12](../12-vlastnosti/lekce.md) | vhodné použití `@property` |
-| [13](../13-dataclasses/lekce.md) | dataclass **zakázána** |
-| [14](../14-vyjimky-a-iterace/lekce.md) | vlastní výjimka; **bez** `__iter__` |
+| [13](../13-vyjimky-a-iterace/lekce.md) | vlastní výjimka; **bez** `__iter__` |
 | 1. ročník | větvení, seznam / slovník, `input`, čtení a zápis souboru |
 
 Projekt má aspoň **pět** tříd a musí být rozdělen do více souborů
 s jasnými odpovědnostmi. Použijte `@property` pro vhodnou odvozenou
-nebo ověřovanou hodnotu. **Dataclass** a vlastní iteraci (`__iter__`)
-do projektu **nedávejte** — běžné třídy s konstruktorem a `for`
-cyklus přes seznam stačí (polymorfismus).
+nebo ověřovanou hodnotu. Vlastní iteraci (`__iter__`) do projektu
+**nedávejte** — běžný `for` cyklus přes seznam stačí (polymorfismus).
 
 OOP nestačí samo o sobě: metody musí **počítat a rozhodovat**.
 Povinně použijte učivo z 1. ročníku — větvení (`if` / `elif` /
@@ -142,7 +140,6 @@ Nápady, které nemusíte použít: půjčovna (kolo / koloběžka), jídelna (j
 | žádný seznam ani slovník v metodách | chybí kolekce z 1. ročníku |
 | bez `input` / bez čtení nebo zápisu souboru | chybí IO z 1. ročníku |
 | výjimka jen `print` v metodě | volající ji neošetří |
-| `@dataclass` v projektu | zákaz — běžná třída s `__init__` |
 | nesmyslné třídy jen kvůli počtu | špatná smysluplnost / kvalita |
 
 ## Shrnutí
@@ -152,10 +149,10 @@ Nápady, které nemusíte použít: půjčovna (kolo / koloběžka), jídelna (j
 | návrh | třídy a vztahy **před** kódem |
 | je | dědičnost |
 | má | složení |
-| pololetní projekt | jedna aplikace z lekcí 03–14 + logika a IO z 1. ročníku, známka |
+| pololetní projekt | jedna aplikace z lekcí 03–13 + logika a IO z 1. ročníku, známka |
 
-Příště relační databáze — tabulky, klíče, ještě bez SQL:
-[lekce 16](../16-relacni-databaze/lekce.md).
+Příště dataclass — zkrácení datových tříd, ještě před SQL:
+[lekce 15](../15-dataclasses/lekce.md).
 
 Volitelně: [návrhové vzory (bonus)](../../bonus/07-navrhove-vzory/lekce.md) — mimo 170 hodin.
 
@@ -165,4 +162,4 @@ projektu). Automatický test výstup nekontroluje.
 
 ## Co dál
 
-→ [Lekce 16: Principy relační databáze](../16-relacni-databaze/lekce.md)
+→ [Lekce 15: Dataclasses](../15-dataclasses/lekce.md)

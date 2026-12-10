@@ -4,7 +4,7 @@ rocnik: 2
 nazev: Principy relační databáze
 hodiny: 3
 obtiznost: zacatecnik
-prerekvizity: [15-oop-navrh-a-pololetni-projekt]
+prerekvizity: [15-dataclasses]
 cile:
   - Vysvětlíte, proč data patří do databáze, ne jen do souboru
   - Pojmenujete tabulku, řádek, sloupec, primární a cizí klíč

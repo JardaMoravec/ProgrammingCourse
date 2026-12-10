@@ -1,7 +1,7 @@
 title: Košík
 stars: 2
 ignore_input_prompt: true
-moodle: PRG-2-11-02
+moodle: PRG-2-13-02
 description: |
   Košík jde procházet cyklem, protože má `__iter__`.
 

@@ -1,10 +1,10 @@
 ---
-id: 14-vyjimky-a-iterace
+id: 13-vyjimky-a-iterace
 rocnik: 2
 nazev: Vlastní výjimky a iterace
 hodiny: 3
 obtiznost: stredni
-prerekvizity: [13-dataclasses]
+prerekvizity: [12-vlastnosti]
 cile:
   - Napíšete vlastní výjimku jako potomka Exception
   - Vyvoláte ji raise a odchytíte except
@@ -16,7 +16,7 @@ migrovano_z:
 
 # Vlastní výjimky a iterace
 
-Lekce má **3 hodiny**. Navazuje na [dataclasses](../13-dataclasses/lekce.md). Zbytek týdenní dotace využijte na procvičení výjimek a iterace.
+Lekce má **3 hodiny**. Navazuje na [vlastnosti](../12-vlastnosti/lekce.md). Zbytek týdenní dotace využijte na procvičení výjimek a iterace.
 
 V [1. ročníku](../../1-rocnik/11-chyby-a-vyjimky/lekce.md) umíte `try` / `except` a `raise ValueError`. Tady si výjimku **navrhnete sami** — je to třída, potomek `Exception`. Druhá polovina hodiny: `for x in objekt` funguje, až když objekt umí `__iter__`.
 
@@ -151,4 +151,4 @@ Automatický test v AMOS kontroluje **výstup**. Učitel může zkontrolovat, ž
 
 ## Co dál
 
-→ [Lekce 15: OOP — návrh a pololetní projekt](../15-oop-navrh-a-pololetni-projekt/lekce.md)
+→ [Lekce 14: OOP — návrh a pololetní projekt](../14-oop-navrh-a-pololetni-projekt/lekce.md)

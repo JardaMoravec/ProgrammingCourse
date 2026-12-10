@@ -1,10 +1,10 @@
-id: 14-vyjimky-a-iterace
+id: 13-vyjimky-a-iterace
 rocnik: 2
 nazev: Vlastní výjimky a iterace
 modul: oop
 hodiny: 3
 obtiznost: stredni
-prerekvizity: [13-dataclasses]
+prerekvizity: [12-vlastnosti]
 kompetence: [k4-trida-objekt, k5-jednoduche-objekty]
 svp: [implementace metod třídy]
 tagy: [oop, vyjimky, raise, iter, next]

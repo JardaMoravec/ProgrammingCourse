@@ -4,7 +4,7 @@ nazev: Návrhové vzory — základ
 modul: navrhove-vzory
 hodiny: 0
 obtiznost: stredni
-prerekvizity: [12-oop-navrh-a-procviceni]
+prerekvizity: [14-oop-navrh-a-pololetni-projekt]
 kompetence: [k4-trida-objekt, k5-jednoduche-objekty, k9-aplikace]
 svp: [objektově orientovaná analýza a návrh]
 tagy: [oop, navrh, vzory, iterator, strategie, tovarna, bonus]

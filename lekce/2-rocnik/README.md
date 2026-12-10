@@ -30,9 +30,9 @@ Každá lekce = vlastní složka (stejná struktura jako 1. ročník).
 | 10 | `10-staticke-metody-a-promenne` | Statické metody a proměnné | 3 | 3 |
 | 11 | `11-moduly-a-soubory` | Moduly a třídy ve více souborech | 3 | 4 |
 | 12 | `12-vlastnosti` | Vlastnosti a @property | 5 | 4 |
-| 13 | `13-dataclasses` | Dataclasses | 5 | 4 |
-| 14 | `14-vyjimky-a-iterace` | Vlastní výjimky a iterace | 3 | 3 |
-| 15 | `15-oop-navrh-a-pololetni-projekt` | OOP — návrh a pololetní projekt | 18 | 1 |
+| 13 | `13-vyjimky-a-iterace` | Vlastní výjimky a iterace | 3 | 3 |
+| 14 | `14-oop-navrh-a-pololetni-projekt` | OOP — návrh a pololetní projekt | 18 | 1 |
+| 15 | `15-dataclasses` | Dataclasses | 5 | 4 |
 | 16 | `16-relacni-databaze` | Principy relační databáze | 3 | 3 |
 | 17 | `17-sql-a-sqlite` | Koncepce jazyka SQL a SQLite | 3 | 2 |
 | 18 | `18-create-table` | Definování tabulek (CREATE TABLE) | 3 | 3 |
@@ -54,7 +54,7 @@ Každá lekce = vlastní složka (stejná struktura jako 1. ročník).
 
 ★ lekce končí známkovaným úkolem s tajným zadáním (hodnotí učitel, zadání není v materiálu).
 
-**Celkem: 33 lekcí v 170 h.** Lekce 01 a 02 po 10 h. Lekce 05, 06, 09–11 a 14 mají 3 h. Nové OOP lekce 11–13 a lekce 15 završují první pololetí v 85 h; pololetní projekt má 18 h. SQL je zkráceno na 50 h, aplikované programování zůstává 35 h. Závěrečný projekt (lekce 32–33) trvá 25 h.
+**Celkem: 33 lekcí v 170 h.** Lekce 01 a 02 po 10 h. Lekce 05, 06, 09–11 a 13 mají 3 h. Lekce 11–15 završují první pololetí v 85 h; pololetní projekt (lekce 14) má 18 h, dataclasses jsou až po něm. SQL je zkráceno na 50 h, aplikované programování zůstává 35 h. Závěrečný projekt (lekce 32–33) trvá 25 h.
 
 ## Moduly (ŠVP)
 

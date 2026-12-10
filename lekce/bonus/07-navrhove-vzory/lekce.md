@@ -4,7 +4,7 @@ rocnik: bonus
 nazev: Návrhové vzory — základ
 hodiny: 0
 obtiznost: stredni
-prerekvizity: [12-oop-navrh-a-procviceni]
+prerekvizity: [14-oop-navrh-a-pololetni-projekt]
 cile:
   - Vysvětlíte, že návrhový vzor je pojmenovaný postup, ne nová syntaxe
   - Poznáte iterátor, strategii a továrnu na příkladech, které už umíte
@@ -19,7 +19,7 @@ cile:
 - Uvidíte tři vzory, které už z 2. ročníku skoro znáte
 - Do pololetního projektu je **nemusíte** umět jmenovat
 
-Tahle lekce **není v 170 hodinách** 2. ročníku. Je **bonus** k [návrhu a pololetnímu projektu](../../2-rocnik/12-oop-navrh-a-procviceni/lekce.md) — smíte ji přeskočit. Nová syntaxe nepřibývá. Přibývají jen **jména** pro postupy, které už děláte.
+Tahle lekce **není v 170 hodinách** 2. ročníku. Je **bonus** k [návrhu a pololetnímu projektu](../../2-rocnik/14-oop-navrh-a-pololetni-projekt/lekce.md) — smíte ji přeskočit. Nová syntaxe nepřibývá. Přibývají jen **jména** pro postupy, které už děláte.
 
 ## Co je návrhový vzor
 
@@ -31,7 +31,7 @@ Stejný problém (chci procházet skupinu v `for`, chci různé tarify bez `if` 
 
 Vzory **nepřikazují** téma. Iterátor je u skupiny jmen, u košíku i u filmotéky. Mění se názvy tříd, ne nápad.
 
-Do pololetního projektu stačí splnit seznam z lekce 12. Vzory jsou slovník navíc — ať návrh umíte **popsat**.
+Do pololetního projektu stačí splnit seznam z lekce 14. Vzory jsou slovník navíc — ať návrh umíte **popsat**.
 
 ## Tři vzory, které už máte
 
@@ -114,4 +114,4 @@ Existují desítky dalších jmen (jedináček, pozorovatel, dekorátor…). V t
 | strategie | stejné volání, jiný výsledek | přepis metody, lekce 09 |
 | továrna | z údaje vznikne správný potomek | `if` **jen** při vytváření |
 
-Zpět k projektu: [Lekce 12 — návrh a pololetní projekt](../../2-rocnik/12-oop-navrh-a-procviceni/lekce.md).
+Zpět k projektu: [Lekce 14 — návrh a pololetní projekt](../../2-rocnik/14-oop-navrh-a-pololetni-projekt/lekce.md).

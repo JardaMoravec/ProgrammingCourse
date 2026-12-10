@@ -1,6 +1,6 @@
 title: Měření v dataclass
 stars: 3
-moodle: PRG-2-13-04
+moodle: PRG-2-15-04
 ignore_input_prompt: true
 description: |
   Vytvořte dataclass `Zaznam` s atributem `nazev` a seznamem celých

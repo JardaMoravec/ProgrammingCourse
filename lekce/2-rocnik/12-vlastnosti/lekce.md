@@ -103,8 +103,9 @@ validaci. U obyčejných dat je přímý atribut jednodušší a přehlednějš�
 | `self._vek` | vnitřní uložená hodnota |
 | odvozená vlastnost | vypočítá se z jiných aktuálních atributů |
 
-Příště použijete `dataclass` pro třídy, které hlavně uchovávají data.
+Příště si napíšete vlastní výjimku a objekt, který půjde procházet
+cyklem `for`.
 
 ## Co dál
 
-→ [Lekce 13: Dataclasses](../13-dataclasses/lekce.md)
+→ [Lekce 13: Vlastní výjimky a iterace](../13-vyjimky-a-iterace/lekce.md)

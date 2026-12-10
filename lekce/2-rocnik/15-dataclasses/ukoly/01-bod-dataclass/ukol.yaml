@@ -1,6 +1,6 @@
 title: Bod jako dataclass
 stars: 1
-moodle: PRG-2-13-01
+moodle: PRG-2-15-01
 ignore_input_prompt: true
 description: |
   Pomocí `@dataclass` vytvořte třídu `Bod` s celočíselnými atributy

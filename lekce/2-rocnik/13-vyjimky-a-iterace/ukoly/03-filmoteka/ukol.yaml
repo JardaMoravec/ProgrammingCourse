@@ -1,6 +1,6 @@
 title: Filmotéka
 stars: 2
-moodle: PRG-2-11-03
+moodle: PRG-2-13-03
 description: |
   Filmotéka drží filmy. Prázdný název je **výjimka**, výpis jde
   cyklem přes objekt.

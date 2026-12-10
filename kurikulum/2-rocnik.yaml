@@ -242,43 +242,43 @@ moduly:
               - "nádrž — setter a zachycení neplatné hodnoty"
               - "osoba — ověřený věk a odvozená vlastnost"
 
-          - id: "13-dataclasses"
-            soubor: lekce/2-rocnik/13-dataclasses
-            nazev: Dataclasses
-            hodiny: 5
-            svp: [třídy a členy, vlastnosti tříd, objekty]
-            kompetence: [k4-trida-objekt, k5-jednoduche-objekty]
-            prerekvizity: [12-vlastnosti]
-            ukoly_zdroje:
-              - "bod — dataclass a automatický výpis"
-              - "kniha — rovnost podle dat"
-              - "projekty — vlastní seznam pro každý objekt"
-              - "měření — dataclass se seznamem hodnot"
-
-          - id: "14-vyjimky-a-iterace"
-            soubor: lekce/2-rocnik/14-vyjimky-a-iterace
+          - id: "13-vyjimky-a-iterace"
+            soubor: lekce/2-rocnik/13-vyjimky-a-iterace
             nazev: Vlastní výjimky a iterace
             hodiny: 3
             svp: [implementace metod třídy]
             kompetence: [k4-trida-objekt, k5-jednoduche-objekty]
-            prerekvizity: [13-dataclasses]
+            prerekvizity: [12-vlastnosti]
             ukoly_zdroje:
               - "záporné číslo — vlastní výjimka"
               - "košík — __iter__"
               - "úkol 17 - oop - filmotéka"
 
-          - id: "15-oop-navrh-a-pololetni-projekt"
-            soubor: lekce/2-rocnik/15-oop-navrh-a-pololetni-projekt
+          - id: "14-oop-navrh-a-pololetni-projekt"
+            soubor: lekce/2-rocnik/14-oop-navrh-a-pololetni-projekt
             nazev: OOP — návrh a pololetní projekt
             hodiny: 18
             svp: [objektově orientovaná analýza a návrh, struktury, dědičnost, mnohotvárnost]
             kompetence: [k4-trida-objekt, k5-jednoduche-objekty, k9-aplikace]
-            prerekvizity: [14-vyjimky-a-iterace]
+            prerekvizity: [13-vyjimky-a-iterace]
             ukoly_zdroje:
               - "pololetní projekt (18 h)"
               - "úkol 14 - oop - herní strategie"
               - "úkol 15 - oop - herní strategie -2"
               - "úkol 18 - oop - šachovnice"
+
+          - id: "15-dataclasses"
+            soubor: lekce/2-rocnik/15-dataclasses
+            nazev: Dataclasses
+            hodiny: 5
+            svp: [třídy a členy, vlastnosti tříd, objekty]
+            kompetence: [k4-trida-objekt, k5-jednoduche-objekty]
+            prerekvizity: [14-oop-navrh-a-pololetni-projekt]
+            ukoly_zdroje:
+              - "bod — dataclass a automatický výpis"
+              - "kniha — rovnost podle dat"
+              - "projekty — vlastní seznam pro každý objekt"
+              - "měření — dataclass se seznamem hodnot"
 
   - id: sql
     nazev: Základy jazyka SQL
@@ -307,7 +307,7 @@ moduly:
             hodiny: 3
             svp: [principy relační databáze]
             kompetence: [k6-sql-zaklady, k7-databaze]
-            prerekvizity: [15-oop-navrh-a-pololetni-projekt]
+            prerekvizity: [15-dataclasses]
 
           - id: "17-sql-a-sqlite"
             soubor: lekce/2-rocnik/17-sql-a-sqlite
@@ -498,7 +498,7 @@ hodnoceni:
   - elektronické testy (Moodle VPL)
   - samostatné úkoly (Moodle VPL)
   - práce v hodině (cvičení)
-  - pololetní projekt (OOP, lekce 15)
+  - pololetní projekt (OOP, lekce 14)
   - závěrečný projekt (konzolová aplikace s databází)
   - aktivita
 
@@ -517,10 +517,10 @@ mapovani_zdroju:
     typ: svp-osnova
   - soubor: zdroje/Programování 2.docx
     typ: ucitelsky-text
-    lekce: [01-rekurze, 02-vyhledavani-a-razeni, 03-tridy-a-objekty, 04-konstruktor, 05-metody, 06-specialni-metody, 08-dedicnost, 09-polymorfismus, 10-staticke-metody-a-promenne, 14-vyjimky-a-iterace]
+    lekce: [01-rekurze, 02-vyhledavani-a-razeni, 03-tridy-a-objekty, 04-konstruktor, 05-metody, 06-specialni-metody, 08-dedicnost, 09-polymorfismus, 10-staticke-metody-a-promenne, 13-vyjimky-a-iterace]
   - soubor: zdroje/Programování 2 – Python manuál.docx
     typ: ucitelsky-text
-    lekce: [01-rekurze, 02-vyhledavani-a-razeni, 03-tridy-a-objekty, 04-konstruktor, 05-metody, 06-specialni-metody, 08-dedicnost, 09-polymorfismus, 10-staticke-metody-a-promenne, 14-vyjimky-a-iterace]
+    lekce: [01-rekurze, 02-vyhledavani-a-razeni, 03-tridy-a-objekty, 04-konstruktor, 05-metody, 06-specialni-metody, 08-dedicnost, 09-polymorfismus, 10-staticke-metody-a-promenne, 13-vyjimky-a-iterace]
   - slozka: zdroje/Úkoly 2/
     typ: cviceni
     pocet: 30

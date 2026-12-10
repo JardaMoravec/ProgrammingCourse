@@ -1,10 +1,10 @@
 ---
-id: 13-dataclasses
+id: 15-dataclasses
 rocnik: 2
 nazev: Dataclasses
 hodiny: 5
 obtiznost: stredni
-prerekvizity: [12-vlastnosti]
+prerekvizity: [14-oop-navrh-a-pololetni-projekt]
 cile:
   - Vytvoříte datovou třídu dekorátorem @dataclass
   - Vysvětlíte, které metody dataclass vytvoří automaticky
@@ -14,9 +14,10 @@ migrovano_z: []
 
 # Dataclasses
 
-Lekce má **5 hodin**. Některé třídy hlavně uchovávají data. Jejich
-konstruktor, textový výpis a porovnání podle obsahu se často opakují.
-Dekorátor `@dataclass` je doplní za vás.
+Lekce má **5 hodin**. Přichází **po** [pololetním projektu](../14-oop-navrh-a-pololetni-projekt/lekce.md).
+Některé třídy hlavně uchovávají data. Jejich konstruktor, textový
+výpis a porovnání podle obsahu se často opakují. Dekorátor
+`@dataclass` je doplní za vás.
 
 ## Cíle lekce
 
@@ -116,8 +117,8 @@ Změna seznamu jednoho projektu tak neovlivní druhý.
 | `field(default_factory=list)` | vytvoří nový seznam pro každý objekt |
 | vlastní metoda | doplní chování, které třída potřebuje |
 
-Příště propojíte OOP nástroje ve vlastním návrhu a pololetním projektu.
+Příště relační databáze — tabulky, klíče, ještě bez SQL.
 
 ## Co dál
 
-→ [Lekce 14: Vlastní výjimky a iterace](../14-vyjimky-a-iterace/lekce.md)
+→ [Lekce 16: Principy relační databáze](../16-relacni-databaze/lekce.md)

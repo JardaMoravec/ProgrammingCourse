@@ -1,6 +1,6 @@
 title: Projekty s vlastními seznamy úkolů
 stars: 2
-moodle: PRG-2-13-03
+moodle: PRG-2-15-03
 ignore_input_prompt: true
 description: |
   Vytvořte dataclass `Projekt` s atributem `nazev` a seznamem `ukoly`.

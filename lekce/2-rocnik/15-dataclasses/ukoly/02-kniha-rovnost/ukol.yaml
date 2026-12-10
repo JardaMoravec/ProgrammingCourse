@@ -1,6 +1,6 @@
 title: Knihy a rovnost dat
 stars: 2
-moodle: PRG-2-13-02
+moodle: PRG-2-15-02
 ignore_input_prompt: true
 description: |
   Vytvořte dataclass `Kniha` s atributy `nazev` (text) a `rok` (celé

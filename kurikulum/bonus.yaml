@@ -140,7 +140,7 @@ moduly:
             hodiny: 0
             svp: [objektově orientovaná analýza a návrh]
             kompetence: [k4-trida-objekt, k5-jednoduche-objekty, k9-aplikace]
-            prerekvizity: [12-oop-navrh-a-procviceni]
+            prerekvizity: [14-oop-navrh-a-pololetni-projekt]
 
 hodnoceni:
   - práce v hodině (cvičení)

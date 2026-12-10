@@ -1,9 +1,9 @@
 title: Pololetní projekt
 stars: 3
-moodle: PRG-2-15-01
+moodle: PRG-2-14-01
 description: |
   **Známkovaný pololetní projekt** (18 hodin v rozvrhu). Nová syntaxe
-  nepřibývá — složíte to, co umíte z lekcí 03–14.
+  nepřibývá — složíte to, co umíte z lekcí 03–13.
 
   Téma schválí učitel **v první hodině**. Nesmí to být kopie z hodin
   (knihovna, autoservis, mailer, oblečení, pizza, elektronika,
@@ -39,7 +39,6 @@ description: |
 
   **Zákazy** v projektu:
 
-  - **dataclass** nepoužívejte (běžné třídy s konstruktorem)
   - **vlastní iteraci** (`__iter__`) nepoužívejte — stačí běžný
     `for` přes seznam
   - **`if` podle typu** (`isinstance`, porovnání `__class__`)
