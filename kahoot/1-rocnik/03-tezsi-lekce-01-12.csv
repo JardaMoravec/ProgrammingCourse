@@ -1,0 +1,17 @@
+﻿Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit (sec),Correct answer(s)
+Co vypíše: print(10 / 4),2,2.5,2.0 a zbytek 2,Chybu,30,2
+Co vypíše: print(10 // 4),2.5,2,0,10.4,30,2
+Co vypíše: print(2 ** 3 ** 2)?,64,512,12,36,30,2
+"x = 5; x = ""ahoj"". Typ x je pak:",int,str,bool,Chyba — typ nejde měnit,30,2
+"Co udělá: int(""3.14"")",Vrátí 3,Vrátí 3.14,ValueError,Vrátí 314,30,3
+Výsledek: True or False and False,False,True,None,Chyba,30,2
+Výsledek: not (3 < 2),False,True,3,None,30,2
+x = 5. Která podmínka je True?,x = 5,x == 5,x === 5,x equals 5,30,2
+"if 0: print(""A"") else: print(""B"")",A,B,Nic,Chyba,30,2
+Po if/elif — else se provede:,Vždy,Jen když nic výše neplatilo,Jen s and,Nikdy u čísel,30,2
+Která výjimka: 5 / 0,ValueError,SyntaxError,ZeroDivisionError,NameError,30,3
+except ValueError nechytí:,"int(""x"")",5 / 0,"float(""1.5"") při chybě převodu",Špatný text u int(),30,2
+n = 0; while n < 3: n += 1. Kolikrát tělo?,0,2,3,Nekonečně,30,3
+while True + break — else u while:,Provede se vždy,Po break se neprovede,Nahradí break,Běží místo try,30,2
+continue ve while:,Ukončí celý cyklus,Skočí na další opakování,Smaže podmínku,Vyhodí výjimku,30,2
+"print(""7"" * 3) vypíše:",21,777,7 7 7,Chybu,30,2

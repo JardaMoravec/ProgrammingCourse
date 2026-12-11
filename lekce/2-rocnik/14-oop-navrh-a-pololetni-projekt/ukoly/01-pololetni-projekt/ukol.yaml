@@ -30,6 +30,10 @@ description: |
     polymorfní cyklus výše)
   - z 1. ročníku: data z **`input`** (aspoň jedna hodnota, která
     program ovlivní — ne jen dekorativní `input` bez použití)
+  - z 1. ročníku: **ošetření vstupních hodnot** — převod na správný
+    typ (`int` / `float` …) a `try` / `except` při neplatném vstupu
+    (`ValueError` a podobně); program nesmí spadnout na špatný
+    typ z `input` ani z řádku souboru, kde převádíte hodnoty
   - z 1. ročníku: **výchozí data z textového souboru**
     (`with open(..., "r")`) — program má co zpracovat i bez
     ručního vyplňování všeho; formát řádku si zvolíte sami
@@ -62,6 +66,7 @@ odevzdani: |
   a soubor(y) s výchozími daty. Evaluate nemusí projít — známku
   určuje učitel podle kódu a ústního zkoušení (4 otázky).
 io: |
-  **Vstup:** `input` + výchozí data ze souboru
+  **Vstup:** `input` + výchozí data ze souboru; ošetřený typ
+  (`try` / `except` při převodu)
   **Výstup:** čitelný výpis objektů přes `__str__` a `for` cyklus;
   uložení do souboru

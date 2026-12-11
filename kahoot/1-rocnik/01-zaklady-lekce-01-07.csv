@@ -1,0 +1,13 @@
+﻿Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit (sec),Correct answer(s)
+Co je programování?,Psaní příkazů pro počítač,Jen malování webu,Oprava hardwaru,Psaní ve Wordu,20,1
+Python je hlavně:,Interpretovaný jazyk,Jen pro hry,Jazyk pro Excel makra,Assembly,20,1
+Odsazení v Pythonu:,Určuje blok kódu,Je jen pro vzhled,Se nepoužívá,Nahrazuje dvojtečku,20,1
+Proměnná v Pythonu je:,Jméno odkazující na hodnotu,Vždy pevný typ,Jen celé číslo,Soubor na disku,20,1
+Který název proměnné je OK?,pocet_bodu,2pocet,pocet-bodu,class,20,1
+Výsledek 7 // 2 je:,3,3.5,1,0,20,1
+Operátor % znamená:,Zbytek po dělení,Procenta,Mocninu,Dělení float,20,1
+Výsledek 2 + 3 * 4 je:,14,20,24,9,20,1
+Funkce input() vrací:,Vždy text (str),Vždy int,Vždy float,Typ podle vstupu,20,1
+Jak načtete celé číslo?,int(input(...)),input(int(...)),float(input(...)),str(input(...)),20,1
+Typ hodnoty 3.14 je:,float,int,str,bool,20,1
+"Výsledek ""5"" + ""3"" je:","""53""",8,Chyba,35,20,1

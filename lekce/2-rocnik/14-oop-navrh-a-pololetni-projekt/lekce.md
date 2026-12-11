@@ -56,7 +56,7 @@ Bez schváleného tématu v první hodině kód nepište.
 | [11](../11-moduly-a-soubory/lekce.md) | třídy oddělené do souborů, jednosměrné importy |
 | [12](../12-vlastnosti/lekce.md) | vhodné použití `@property` |
 | [13](../13-vyjimky-a-iterace/lekce.md) | vlastní výjimka; **bez** `__iter__` |
-| 1. ročník | větvení, seznam / slovník, `input`, čtení a zápis souboru |
+| 1. ročník | větvení, seznam / slovník, `input`, ošetření typu (`try` / `except`), čtení a zápis souboru |
 
 Projekt má aspoň **pět** tříd a musí být rozdělen do více souborů
 s jasnými odpovědnostmi. Použijte `@property` pro vhodnou odvozenou
@@ -66,11 +66,12 @@ nebo ověřovanou hodnotu. Vlastní iteraci (`__iter__`) do projektu
 OOP nestačí samo o sobě: metody musí **počítat a rozhodovat**.
 Povinně použijte učivo z 1. ročníku — větvení (`if` / `elif` /
 `else` podle hodnot nebo stavu), smysluplný **seznam** nebo
-**slovník**, **`input`**, **výchozí data z textového souboru** a
-**uložení do textového souboru**. Formát řádku je váš — objekty
-z textu znovu sestavíte (ne `pickle`). Seznam jen pro polymorfní
-cyklus nestačí. Větvení **podle typu** objektu zůstává zakázané
-(polymorfismus).
+**slovník**, **`input`**, **ošetření vstupních hodnot** (převod na
+správný typ a `try` / `except` při neplatném vstupu), **výchozí
+data z textového souboru** a **uložení do textového souboru**.
+Formát řádku je váš — objekty z textu znovu sestavíte (ne
+`pickle`). Seznam jen pro polymorfní cyklus nestačí. Větvení
+**podle typu** objektu zůstává zakázané (polymorfismus).
 
 ## Nejdřív návrh
 
@@ -139,6 +140,7 @@ Nápady, které nemusíte použít: půjčovna (kolo / koloběžka), jídelna (j
 | metody jen `return self.x` / prázdné tělo | chybí logika z 1. ročníku |
 | žádný seznam ani slovník v metodách | chybí kolekce z 1. ročníku |
 | bez `input` / bez čtení nebo zápisu souboru | chybí IO z 1. ročníku |
+| `int(input(...))` bez `try` / `except` | program spadne na špatný typ |
 | výjimka jen `print` v metodě | volající ji neošetří |
 | nesmyslné třídy jen kvůli počtu | špatná smysluplnost / kvalita |
 
@@ -149,7 +151,7 @@ Nápady, které nemusíte použít: půjčovna (kolo / koloběžka), jídelna (j
 | návrh | třídy a vztahy **před** kódem |
 | je | dědičnost |
 | má | složení |
-| pololetní projekt | jedna aplikace z lekcí 03–13 + logika a IO z 1. ročníku, známka |
+| pololetní projekt | jedna aplikace z lekcí 03–13 + logika, IO a ošetření vstupů z 1. ročníku, známka |
 
 Příště dataclass — zkrácení datových tříd, ještě před SQL:
 [lekce 15](../15-dataclasses/lekce.md).
